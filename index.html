@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invito Speciale</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #eef3fb, #dfe8f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+}
+
+/* BIGLIETTO */
+.card {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  width: 280px;
+  background: #ffffff;
+  padding: 40px 20px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(20,40,90,0.12), inset 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  opacity: 0.08;
+  pointer-events: none;
+}
+.card.show { transform: translateX(-50%) translateY(-118px) scale(1.01); }
+.card h1, .card p { font-family: "Dancing Script", cursive; }
+h1 { color: #243247; font-size: 22px; text-shadow:0 1px 0 rgba(255,255,255,0.9),0 2px 3px rgba(0,0,0,0.08);}
+p { color: #3f5c8a; font-size: 18px; text-shadow:0 1px 0 rgba(255,255,255,0.9),0 2px 3px rgba(0,0,0,0.08); }
+
+/* BUSTA */
+.envelope {
+  position: absolute;
+  bottom: 0;
+  width: 320px;
+  height: 200px;
+  background: linear-gradient(145deg, #ffffff, #f1f5fb);
+  border-radius: 10px;
+  box-shadow:0 25px 45px rgba(20,40,90,0.12),inset 0 0 10px rgba(0,0,0,0.03);
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 3;
+  transition: transform 0.12s ease, opacity 0.6s ease;
+}
+.flap { position:absolute;width:100%;height:100%;background:#f2f6fc;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform 1s cubic-bezier(0.25,1,0.5,1);}
+.envelope.open .flap { transform: rotateX(180deg);}
+.envelope:active { transform: scale(0.98);}
+.envelope.press { transform: scale(0.97);}
+.envelope.hide { opacity:0; transform:translateY(10px); pointer-events:none;}
+
+/* CUORE SIGILLO */
+.heart-seal {
+  position:absolute; bottom:55px; left:50%; transform:translateX(-50%);
+  font-size:18px; width:36px;height:36px; display:flex; align-items:center; justify-content:center;
+  border-radius:50%; background:linear-gradient(145deg,#ffffff,#e0e6f0);
+  color: rgba(60,90,140,0.35);
+  box-shadow: inset 0 4px 6px rgba(0,0,0,0.15), inset 0 -2px 3px rgba(255,255,255,0.4),0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.5s ease;
+}
+.envelope.open .heart-seal { transform: translateX(-50%) scale(0.85); opacity:0.2;}
+
+/* SCRITTA BUSTA */
+.engrave {
+  position:absolute; width:100%; top:15%; text-align:center;
+  font-family:"Alex Brush",cursive; font-size:36px; color: rgba(35,55,90,0.85);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.9),0 -1px 1px rgba(30,50,90,0.15),0 2px 4px rgba(30,50,90,0.10);
+  pointer-events:none;
+}
+
+/* STEP */
+.step { position:absolute; top:0; left:50%; transform:translateX(-50%); width:100%; }
+.hidden { display:none; }
+
+/* BOTTONI */
+button, .link-btn { margin-top:20px; padding:10px 22px; border-radius:22px; border:none; background:#3f5c8a; color:white; cursor:pointer; transition: all 0.3s ease; }
+button:hover, .link-btn:hover { background:#2f466b; transform:translateY(-1px); }
+
+/* FINALE */
+.final-image { width:100%; height:180px; border-radius:14px; background-image: url("elsewhere.jpeg"); background-size:cover; background-position:center; box-shadow:0 25px 50px rgba(20,40,90,0.25); margin-bottom:15px;}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- BUSTA -->
+  <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="heart-seal">♥</div>
+    <div class="engrave">Per Rosario</div>
+  </div>
+
+  <!-- 1 -->
+  <div class="card hidden step" id="page1">
+    <h1>Ti va di festeggiare insieme anche tra 4 mesi?</h1>
+    <button onclick="nextPage()">Scopri di più</button>
+  </div>
+
+  <!-- 2 -->
+  <div class="card hidden step" id="page2">
+    <h1>03/09/2026</h1>
+    <p>ore 21:00</p>
+    <a class="link-btn" href="#" onclick="openMaps()">📍 Scopri la location</a>
+  </div>
+
+  <!-- 3 FINALE -->
+  <div class="card hidden step" id="page3">
+    <div class="final-image"></div>
+    <h1>GEM CI ASPETTA ✨</h1>
+  </div>
+
+</div>
+
+<script>
+let fromMaps = false;
+
+function openEnvelope() {
+  const envelope = document.getElementById("envelope");
+  const page1 = document.getElementById("page1");
+  if (navigator.vibrate) navigator.vibrate(20);
+  envelope.classList.add("press");
+  setTimeout(() => {
+    envelope.classList.remove("press");
+    envelope.classList.add("open");
+    page1.classList.remove("hidden");
+    setTimeout(()=>page1.classList.add("show"),80);
+    setTimeout(()=>envelope.classList.add("hide"),500);
+  },120);
+}
+
+function nextPage() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+  document.getElementById("page2").classList.add("show");
+}
+
+function openMaps() {
+  fromMaps = true;
+  const address = "Reggia di Caserta, Piazza Carlo di Borbone, 81100 Caserta";
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  window.open(
+    isIOS ? "http://maps.apple.com/?q=" + encodeURIComponent(address)
+          : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address),
+    "_blank"
+  );
+}
+
+window.addEventListener("focus", () => {
+  if(fromMaps){
+    fromMaps=false;
+    document.getElementById("page2").classList.add("hidden");
+    const page3 = document.getElementById("page3");
+    page3.classList.remove("hidden");
+    page3.classList.add("show");
+  }
+});
+</script>
+</body>
+</html>
